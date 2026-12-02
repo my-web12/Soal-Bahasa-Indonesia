@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan ASAS Bahasa Indonesia — Kelas X (40 Soal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --ink: #182026;
+      --muted: #596570;
+      --line: #d8d1c3;
+      --accent: #0f6e5c;
+      --accent-soft: #e3f3ef;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(24, 32, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 110, 92, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(180, 83, 9, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #991b1b, #b45309);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 7px 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .hud-pill span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .hud-pill strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+    }
+
+    .score-100 {
+      background: var(--accent-soft);
+      border-color: #99d5c8;
+    }
+
+    .score-100 strong {
+      color: var(--accent);
+      font-size: 1.08rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #991b1b, #b45309);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-card {
+        position: static !important;
+      }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-prompt {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f7fbf9;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #0f3d20;
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #5c1010;
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #144324;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: #581212;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0b5748;
+    }
+
+    .btn-danger-outline {
+      color: var(--err);
+      border-color: #fecaca;
+      background: #fff8f8;
+    }
+
+    .nav-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h2 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .q-dot {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .q-dot.current {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    .q-dot.ans-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .q-dot.ans-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .legend {
+      display: grid;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .summary-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .stat-box strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      gap: 8px;
+    }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">IND</div>
+        <div>
+          <h1>Latihan ASAS Bahasa Indonesia — Kelas X</h1>
+          <p>40 Soal (TLHO, Anekdot, Hikayat & Cerpen) • Skala Nilai 0–100</p>
+        </div>
+      </div>
+
+      <div class="score-hud">
+        <div class="hud-pill">
+          <span>Benar</span>
+          <strong id="hudCorrect">0/40</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Salah</span>
+          <strong id="hudWrong" style="color: var(--err);">0</strong>
+        </div>
+        <div class="hud-pill score-100">
+          <span>Skor</span>
+          <strong id="hudScore">0 / 100</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-strip">
+      <div class="progress-meta">
+        <span id="progressText">Dijawab: 0 dari 40 soal (0%)</span>
+        <span id="gradeLabel">Perbandingan Nilai: 0 / 100</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Materi Bahasa Indonesia"></div>
+
+    <div class="main-grid">
+      <section class="question-card" id="questionCard">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Soal 1 / 40</span>
+            <span class="q-type" id="qType">Pilihan Ganda</span>
+          </div>
+          <span class="q-topic" id="qTopic">Materi</span>
+        </div>
+        <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p class="feedback-desc" id="feedbackDesc"></p>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn" id="prevBtn" type="button">← Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="summaryToggleBtn" type="button">Rekap Nilai (0/100)</button>
+            <button class="btn btn-primary" id="nextBtn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-card">
+        <h2>Navigasi 40 Soal</h2>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--ok-bg);border-color:var(--ok);"></span> Jawaban Benar</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--err-bg);border-color:var(--err);"></span> Jawaban Salah</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--surface);"></span> Belum Dijawab</div>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button" style="width:100%;">Ulangi dari Awal</button>
+      </aside>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <h2 style="margin:0 0 6px;">Rekapitulasi &amp; Perbandingan Skor (0 / 100)</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        Rumus nilai: <code>(Jumlah Benar ÷ 40) × 100</code>. Nilai diperbarui seketika setiap kali kamu menjawab soal.
+      </p>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <small>Skor Akhir (Skala 100)</small>
+          <strong id="sumScore100" style="color:var(--accent);">0.0 / 100</strong>
+        </div>
+        <div class="stat-box">
+          <small>Ketepatan Jawaban</small>
+          <strong id="sumRatio">0 / 40</strong>
+        </div>
+        <div class="stat-box">
+          <small>Predikat Capaian</small>
+          <strong id="sumPredicate">Belum Mulai</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:0.95rem;">Capaian per Topik Materi Bahasa Indonesia</h3>
+      <div class="topic-breakdown" id="topicBreakdown"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Semua Materi (40)" },
+      { id: "tlho", label: "1. Teks Laporan Hasil Observasi (1–13)" },
+      { id: "anekdot", label: "2. Teks Anekdot (14–26)" },
+      { id: "hikayat_cerpen", label: "3. Hikayat & Cerpen (27–40)" }
+    ];
+
+    const QUESTIONS = [
+      // BAGIAN 1: Teks Laporan Hasil Observasi / TLHO (No. 1 - 13)
+      {
+        id: 1,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Pengertian & Fungsi)",
+        prompt: "Teks Laporan Hasil Observasi (TLHO) adalah teks yang berfungsi untuk memberikan informasi mengenai suatu objek atau fenomena berdasarkan...",
+        options: [
+          "Imajinasi dan kreativitas penulis agar cerita menarik dibaca",
+          "Hasil pengamatan secara langsung dan sistematis",
+          "Pendapat pribadi penulis untuk memengaruhi pembaca",
+          "Kisah masa lalu yang diceritakan secara turun-temurun"
+        ],
+        answer: 1,
+        explanation: "TLHO disusun berdasarkan fakta hasil pengamatan (observasi) langsung dan sistematis terhadap objek atau fenomena."
+      },
+      {
+        id: 2,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Tujuan Utama)",
+        prompt: "Tujuan utama penulisan Teks Laporan Hasil Observasi adalah...",
+        options: [
+          "Menyampaikan sindiran halus kepada pihak berwenang",
+          "Menghibur pembaca melalui alur cerita yang menegangkan",
+          "Menginformasikan fakta-fakta objektif secara jelas tanpa memihak atau memasukkan opini pribadi",
+          "Mengajak pembaca untuk membeli suatu produk tertentu"
+        ],
+        answer: 2,
+        explanation: "TLHO bersifat objektif dan informatif, sehingga tidak boleh mengandung opini pribadi atau keberpihakan penulis."
+      },
+      {
+        id: 3,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Struktur Teks)",
+        prompt: "Urutan struktur Teks Laporan Hasil Observasi yang tepat adalah...",
+        options: [
+          "Abstraksi – Orientasi – Krisis – Reaksi – Koda",
+          "Pernyataan Umum (Klasifikasi) – Deskripsi Bagian – Deskripsi Manfaat",
+          "Orientasi – Komplikasi – Resolusi – Koda",
+          "Tesis – Argumentasi – Penegasan Ulang"
+        ],
+        answer: 1,
+        explanation: "Struktur TLHO terdiri dari: (1) Pernyataan Umum/Klasifikasi, (2) Deskripsi Bagian, dan (3) Deskripsi Manfaat (bersifat opsional)."
+      },
+      {
+        id: 4,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Pernyataan Umum)",
+        prompt: "Perhatikan kutipan teks berikut:\n'Kucing (Felis silvestris catus) adalah sejenis mamalia karnivora dari keluarga Felidae. Hewan ini telah berbaur dengan kehidupan manusia paling tidak sejak 5.000 tahun SM.'\n\nDalam struktur TLHO, kutipan tersebut termasuk bagian...",
+        options: [
+          "Deskripsi Bagian",
+          "Deskripsi Manfaat",
+          "Pernyataan Umum (Klasifikasi)",
+          "Simpulan"
+        ],
+        answer: 2,
+        explanation: "Kutipan tersebut berisi definisi umum dan klasifikasi ilmiah objek (kucing), sehingga merupakan bagian Pernyataan Umum."
+      },
+      {
+        id: 5,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Deskripsi Bagian)",
+        prompt: "Bagian dalam struktur TLHO yang memuat perincian ciri fisik, bagian-bagian tubuh, perilaku, atau klasifikasi mendetail dari objek yang diamati disebut...",
+        options: [
+          "Pernyataan Umum",
+          "Deskripsi Bagian",
+          "Deskripsi Manfaat",
+          "Orientasi"
+        ],
+        answer: 1,
+        explanation: "Deskripsi bagian berisi uraian atau perincian bagian-bagian dari objek yang diamati secara mendetail."
+      },
+      {
+        id: 6,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Deskripsi Manfaat)",
+        prompt: "Perhatikan paragraf berikut:\n'Lidah buaya memiliki banyak kegunaan bagi manusia. Gel pada daunnya dapat digunakan sebagai penyubur rambut, penyembuh luka bakar ringan, serta bahan baku produk perawatan kulit.'\n\nParagraf tersebut merupakan bagian struktur TLHO yang bersifat opsional, yaitu...",
+        options: [
+          "Pernyataan Umum",
+          "Deskripsi Bagian",
+          "Deskripsi Manfaat",
+          "Abstraksi"
+        ],
+        answer: 2,
+        explanation: "Paragraf tersebut menjelaskan kegunaan atau fungsi objek (lidah buaya) dalam kehidupan sehari-hari, yang disebut Deskripsi Manfaat."
+      },
+      {
+        id: 7,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Kaidah Kebahasaan - Kopula)",
+        prompt: "Kata kerja penghubung (kopula) yang sering digunakan untuk membuat kalimat definisi dalam TLHO adalah...",
+        options: [
+          "Lalu, kemudian, setelah itu",
+          "Adalah, merupakan, yaitu",
+          "Mengapa, bagaimana, kapan",
+          "Sangat, paling, teramat"
+        ],
+        answer: 1,
+        explanation: "Kata kerja kopula seperti 'adalah', 'merupakan', dan 'yaitu' digunakan untuk mendefinisikan suatu objek di dalam TLHO."
+      },
+      {
+        id: 8,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Kata Teknis/Ilmiah)",
+        prompt: "Perhatikan kalimat berikut:\n'Terumbu karang melakukan simbiosis mutualisme dengan alga mikroskopis yang disebut zooxanthellae untuk melakukan proses fotosintesis.'\n\nKaidah kebahasaan TLHO yang menonjol dalam kalimat tersebut adalah penggunaan...",
+        options: [
+          "Kalimat retoris",
+          "Kata-kata teknis atau istilah ilmiah",
+          "Konjungsi kronologis",
+          "Majas sindiran"
+        ],
+        answer: 1,
+        explanation: "Kata 'simbiosis mutualisme', 'alga mikroskopis', 'zooxanthellae', dan 'fotosintesis' adalah istilah teknis/ilmiah bidang biologi."
+      },
+      {
+        id: 9,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Kalimat Definisi vs Deskripsi)",
+        prompt: "Manakah di antara kalimat berikut yang merupakan kalimat deskripsi dalam TLHO?",
+        options: [
+          "Komodo adalah spesies biawak besar yang terdapat di Pulau Komodo.",
+          "Komodo memiliki ekor yang sama panjang dengan tubuhnya serta lidah bercabang berwarna kuning.",
+          "Komodo merupakan hewan reptil yang dilindungi oleh pemerintah Indonesia.",
+          "Komodo yaitu hewan purba yang masih bertahan hidup hingga kini."
+        ],
+        answer: 1,
+        explanation: "Kalimat deskripsi menggambarkan ciri-ciri fisik atau sifat objek secara rinci (ekor panjang, lidah bercabang warna kuning), sedangkan opsi lainnya adalah kalimat definisi."
+      },
+      {
+        id: 10,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Sifat Objektif)",
+        prompt: "Manakah kalimat yang TIDAK layak dimasukkan ke dalam Teks Laporan Hasil Observasi karena mengandung opini subjektif penulis?",
+        options: [
+          "Pohon bakau tumbuh subur di kawasan pesisir yang berlumpur.",
+          "Akar tunjang bakau berfungsi menahan abrasi gelombang air laut.",
+          "Hutan bakau di pesisir pantai itu tampak sangat menyeramkan dan membosankan jika dikunjungi.",
+          "Buah pohon bakau memiliki bentuk memanjang dan runcing di bagian ujungnya."
+        ],
+        answer: 2,
+        explanation: "Kata 'sangat menyeramkan dan membosankan' merupakan penilaian/opini subjektif penulis, bukan fakta objektif hasil observasi."
+      },
+      {
+        id: 11,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Identifikasi Bagian)",
+        prompt: "Bacalah kutipan teks berikut:\n'Wayang kulit terbuat dari kulit kerbau yang ditatah dan diberi warna sesuai kaidah pulasan wayang pedalangan. Tangkai wayang dibuat dari bahan tanduk kerbau bule yang diolah sedemikian rupa.'\n\nKutipan tersebut merupakan bagian...",
+        options: [
+          "Pernyataan Umum",
+          "Deskripsi Bagian",
+          "Deskripsi Manfaat",
+          "Koda"
+        ],
+        answer: 1,
+        explanation: "Kutipan ini memerinci bahan dan bagian pembuatan wayang kulit secara mendetail, sehingga termasuk Deskripsi Bagian."
+      },
+      {
+        id: 12,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Ciri Isi)",
+        prompt: "Berikut ini yang BUKAN merupakan ciri-ciri Teks Laporan Hasil Observasi adalah...",
+        options: [
+          "Disusun berdasarkan fakta yang ditemukan saat pengamatan",
+          "Bersifat objektif, global, dan universal",
+          "Mengandung unsur kelucuan untuk menyindir tokoh publik",
+          "Tidak mengandung bagian penutup yang bersifat kesimpulan opini penulis"
+        ],
+        answer: 2,
+        explanation: "Mengandung kelucuan untuk menyindir tokoh publik adalah ciri Teks Anekdot, bukan TLHO."
+      },
+      {
+        id: 13,
+        type: "Pilihan Ganda",
+        topic: "tlho",
+        topicLabel: "1. TLHO (Kalimat Definisi)",
+        prompt: "Perhatikan kalimat-kalimat berikut:\n(1) Museum adalah institusi permanen yang melayani masyarakat.\n(2) Di dalam museum terdapat ruang pameran tetap dan ruang pameran temporer.\n(3) Pencahayaan di ruang koleksi diatur redup agar benda bersejarah tidak rusak.\n(4) Koleksi keramik kuno tertata rapi di dalam lemari kaca.\n\nKalimat definisi ditunjukkan oleh nomor...",
+        options: [
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)"
+        ],
+        answer: 0,
+        explanation: "Kalimat (1) menggunakan kopula 'adalah' untuk menjelaskan pengertian umum dari museum."
+      },
+
+      // BAGIAN 2: Teks Anekdot (No. 14 - 26)
+      {
+        id: 14,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Pengertian)",
+        prompt: "Teks anekdot adalah cerita singkat yang menarik, lucu, dan mengesankan, yang biasanya mengangkat kisah tentang...",
+        options: [
+          "Kehidupan makhluk gaib dan hewan yang bisa berbicara",
+          "Tokoh penting, figur publik, atau kejadian nyata di masyarakat",
+          "Hasil penelitian laboratorium yang bersifat ilmiah",
+          "Asal-usul terjadinya suatu tempat atau gunung"
+        ],
+        answer: 1,
+        explanation: "Anekdot adalah cerita singkat yang lucu dan mengesankan, umumnya mengangkat tokoh penting/terkenal atau kejadian nyata."
+      },
+      {
+        id: 15,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Tujuan Utama)",
+        prompt: "Perbedaan mendasar antara teks anekdot dengan teks humor biasa terletak pada tujuan utamanya, yaitu anekdot bertujuan untuk...",
+        options: [
+          "Membuat pembaca tertawa terbahak-bahak tanpa makna apa pun",
+          "Menyampaikan kritik sosial, sindiran, atau pesan moral secara halus melalui humor",
+          "Menjelaskan langkah-langkah melakukan suatu pekerjaan secara runtut",
+          "Menggambarkan keindahan alam secara mendetail"
+        ],
+        answer: 1,
+        explanation: "Tujuan utama anekdot bukan sekadar menghibur, melainkan menyampaikan kritik sosial atau sindiran halus berbalut kelucuan."
+      },
+      {
+        id: 16,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Struktur Teks)",
+        prompt: "Struktur teks anekdot secara lengkap dan berurutan terdiri dari...",
+        options: [
+          "Orientasi – Komplikasi – Resolusi",
+          "Abstraksi – Orientasi – Krisis – Reaksi – Koda",
+          "Pernyataan Umum – Deskripsi Bagian – Deskripsi Manfaat",
+          "Identifikasi – Klasifikasi – Deskripsi"
+        ],
+        answer: 1,
+        explanation: "Struktur lengkap teks anekdot adalah: Abstraksi, Orientasi, Krisis, Reaksi, dan Koda."
+      },
+      {
+        id: 17,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Bagian Krisis)",
+        prompt: "Bagian dalam struktur teks anekdot yang menjadi puncak masalah sekaligus tempat munculnya unsur kelucuan atau sindiran disebut...",
+        options: [
+          "Abstraksi",
+          "Orientasi",
+          "Krisis",
+          "Koda"
+        ],
+        answer: 2,
+        explanation: "Krisis adalah puncak masalah atau keunikan peristiwa tempat unsur humor dan kritik dimunculkan."
+      },
+      {
+        id: 18,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Bagian Reaksi)",
+        prompt: "Tanggapan atau respons tokoh terhadap puncak masalah (kekonyolan/sindiran) yang terjadi dalam cerita anekdot disebut bagian...",
+        options: [
+          "Abstraksi",
+          "Orientasi",
+          "Krisis",
+          "Reaksi"
+        ],
+        answer: 3,
+        explanation: "Reaksi berisi tanggapan tokoh terhadap krisis yang terjadi, misalnya terkejut, tertawa, tersindir, atau terdiam."
+      },
+      {
+        id: 19,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Bagian Abstraksi & Koda)",
+        prompt: "Dalam struktur teks anekdot, dua bagian yang bersifat opsional (boleh ada, boleh tidak) adalah...",
+        options: [
+          "Orientasi dan Krisis",
+          "Krisis dan Reaksi",
+          "Abstraksi dan Koda",
+          "Orientasi dan Reaksi"
+        ],
+        answer: 2,
+        explanation: "Abstraksi (gambaran awal) dan Koda (penutup/simpulan) bersifat opsional, sedangkan Orientasi, Krisis, dan Reaksi adalah bagian inti."
+      },
+      {
+        id: 20,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Analisis Struktur)",
+        prompt: "Bacalah kutipan teks anekdot berikut:\n(1) Pada suatu pagi, seorang warga melapor ke kantor kelurahan karena jalan di depan rumahnya berlubang besar.\n(2) Petugas kelurahan menjawab, 'Tenang Pak, lubang itu sengaja kami biarkan supaya pengendara tidak ngebut.'\n(3) Mendengar jawaban itu, warga tersebut hanya bisa mengelus dada sambil tersenyum kecut lalu pulang.\n\nKalimat nomor (2) merupakan bagian...",
+        options: [
+          "Abstraksi",
+          "Orientasi",
+          "Krisis",
+          "Reaksi"
+        ],
+        answer: 2,
+        explanation: "Kalimat (2) memunculkan keunikan sekaligus sindiran/kelucuan utama cerita, sehingga merupakan bagian Krisis. Kalimat (1) Orientasi dan (3) Reaksi."
+      },
+      {
+        id: 21,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Kalimat Retoris)",
+        prompt: "Salah satu kaidah kebahasaan teks anekdot adalah penggunaan kalimat retoris, yaitu kalimat pertanyaan yang...",
+        options: [
+          "Membutuhkan jawaban panjang dan ilmiah dari lawan bicara",
+          "Tidak memerlukan jawaban karena jawabannya sudah jelas atau untuk menyindir",
+          "Selalu diawali dengan kata tanya 'di mana' dan 'kapan'",
+          "Digunakan untuk menanyakan harga barang di pasar"
+        ],
+        answer: 1,
+        explanation: "Kalimat retoris adalah pertanyaan yang tidak membutuhkan jawaban langsung karena maksudnya sudah dipahami atau berfungsi menyindir."
+      },
+      {
+        id: 22,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Contoh Kalimat Retoris)",
+        prompt: "Manakah di antara kalimat berikut yang merupakan kalimat retoris dalam teks anekdot?",
+        options: [
+          "Pukul berapa sidang pengadilan hari ini akan dimulai?",
+          "Siapa nama pejabat yang baru saja diperiksa oleh penyidik?",
+          "Apakah Bapak tidak malu memakai uang rakyat untuk membeli mobil mewah?",
+          "Di mana lokasi gedung perpustakaan daerah yang baru?"
+        ],
+        answer: 2,
+        explanation: "Pertanyaan 'Apakah Bapak tidak malu...' bertujuan menyindir dan tidak memerlukan jawaban 'ya' atau 'tidak'."
+      },
+      {
+        id: 23,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Konjungsi Waktu)",
+        prompt: "Perhatikan kalimat berikut:\n'Setelah mendengar penjelasan hakim, terdakwa terdiam sejenak, lalu ia mengeluarkan secarik kertas dari saku jasnya.'\n\nKata 'setelah' dan 'lalu' pada kalimat tersebut merupakan kaidah kebahasaan anekdot berupa...",
+        options: [
+          "Kata kerja kopula",
+          "Konjungsi waktu (temporal)",
+          "Istilah teknis hukum",
+          "Kalimat definisi"
+        ],
+        answer: 1,
+        explanation: "Kata 'setelah', 'lalu', 'kemudian', dan 'setelah itu' adalah konjungsi waktu (temporal) yang menyatakan urutan peristiwa."
+      },
+      {
+        id: 24,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Makna Tersirat)",
+        prompt: "Bacalah anekdot singkat berikut:\nSeorang tukang parkir berkata kepada pemilik mobil mewah, 'Pak, jaga baik-baik mobilnya ya, di sini rawan pencurian.' Pemilik mobil heran, 'Lho, bukannya Anda tukang parkirnya?' Tukang parkir menjawab, 'Justru itu Pak, saya cuma bertugas meniup peluit kalau Bapak mau mundur.'\n\nMakna tersirat atau kritik yang disampaikan dalam anekdot tersebut adalah...",
+        options: [
+          "Harga mobil mewah sangat mahal sehingga harus dijaga sendiri",
+          "Kritik terhadap oknum tukang parkir yang hanya memungut biaya tetapi tidak bertanggung jawab atas keamanan kendaraan",
+          "Pekerjaan tukang parkir sangat berat karena harus meniup peluit",
+          "Pemilik mobil sebaiknya tidak memarkirkan kendaraannya di tempat umum"
+        ],
+        answer: 1,
+        explanation: "Anekdot tersebut menyindir perilaku juru parkir yang meminta bayaran tetapi lepas tangan terhadap keamanan kendaraan yang diparkir."
+      },
+      {
+        id: 25,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Bagian Koda)",
+        prompt: "Perhatikan kutipan akhir sebuah teks anekdot:\n'Akhirnya, kedua pejabat itu pun tertawa bersama menyadari kekeliruan mereka, dan sejak hari itu aturan rapat diperketat.'\n\nDalam struktur teks anekdot, bagian penutup cerita tersebut dinamakan...",
+        options: [
+          "Abstraksi",
+          "Orientasi",
+          "Krisis",
+          "Koda"
+        ],
+        answer: 3,
+        explanation: "Koda adalah bagian penutup atau kesimpulan akhir yang menandai berakhirnya cerita anekdot."
+      },
+      {
+        id: 26,
+        type: "Pilihan Ganda",
+        topic: "anekdot",
+        topicLabel: "2. Teks Anekdot (Karakteristik)",
+        prompt: "Berikut ini yang merupakan pernyataan paling tepat mengenai teks anekdot adalah...",
+        options: [
+          "Anekdot harus selalu menggunakan bahasa baku ilmiah tanpa dialog",
+          "Anekdot berisi sindiran atau kritik sosial yang dikemas dalam cerita lucu",
+          "Anekdot hanya boleh menceritakan kisah hewan fabel",
+          "Anekdot tidak memiliki alur cerita dan tokoh"
+        ],
+        answer: 1,
+        explanation: "Ciri khas utama anekdot adalah memadukan unsur humor/kelucuan dengan kritik sosial atau sindiran halus."
+      },
+
+      // BAGIAN 3: Hikayat dan Cerpen (No. 27 - 40)
+      {
+        id: 27,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Hikayat (Pengertian)",
+        prompt: "Hikayat merupakan karya sastra lama berbentuk prosa Melayu klasik yang umumnya menceritakan tentang...",
+        options: [
+          "Kehidupan masyarakat modern di kota metropolitan",
+          "Kisah kepahlawanan, kehebatan, atau kehidupan keluarga istana (raja/sultan)",
+          "Laporan hasil pengamatan flora dan fauna langka",
+          "Kritik terhadap kebijakan pemerintah masa kini"
+        ],
+        answer: 1,
+        explanation: "Hikayat adalah prosa Melayu klasik yang mengisahkan kehebatan, kepahlawanan, kesaktian, serta kehidupan lingkungan istana/kerajaan."
+      },
+      {
+        id: 28,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Hikayat (Ciri Anonim)",
+        prompt: "Salah satu ciri utama hikayat adalah bersifat 'anonim', yang artinya...",
+        options: [
+          "Ceritanya selalu berlatar di lingkungan kerajaan",
+          "Nama pengarangnya tidak diketahui secara pasti",
+          "Mengandung kesaktian yang tidak masuk akal",
+          "Menggunakan bahasa Indonesia modern"
+        ],
+        answer: 1,
+        explanation: "Anonim berarti tidak diketahui siapa pengarang aslinya karena karya sastra lama disampaikan secara lisan dari mulut ke mulut."
+      },
+      {
+        id: 29,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Hikayat (Ciri Istanasentris)",
+        prompt: "Tokoh-tokoh dalam hikayat didominasi oleh raja, permaisuri, putra mahkota, dan punggawa kerajaan dengan latar tempat di sekitar istana. Karakteristik hikayat ini disebut...",
+        options: [
+          "Statis",
+          "Anonim",
+          "Istanasentris",
+          "Realistis"
+        ],
+        answer: 2,
+        explanation: "Istanasentris berarti cerita berpusat pada lingkungan istana, kerajaan, atau kaum bangsawan."
+      },
+      {
+        id: 30,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Hikayat (Unsur Kemustahilan)",
+        prompt: "Perhatikan kutipan hikayat berikut:\n'Maka keluarlah seorang putri yang amat cantik parasnya dari dalam buluh betung yang dibelah oleh baginda raja.'\n\nCiri hikayat yang tampak jelas pada kutipan tersebut adalah...",
+        options: [
+          "Mengandung unsur kemustahilan atau hal-hal fantastis yang tidak masuk akal",
+          "Mencerminkan kehidupan realistis masyarakat modern",
+          "Memiliki alur cerita yang dinamis dan mudah berubah",
+          "Menjelaskan struktur bagian tanaman bambu secara ilmiah"
+        ],
+        answer: 0,
+        explanation: "Seorang putri keluar dari dalam batang bambu (buluh betung) merupakan contoh kemustahilan/hal luar biasa di luar logika."
+      },
+      {
+        id: 31,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Hikayat (Ciri Statis)",
+        prompt: "Hikayat memiliki sifat 'statis', yang berarti...",
+        options: [
+          "Alur, tema, dan gaya penceritaannya cenderung tetap serta tidak banyak mengalami perubahan dari masa ke masa",
+          "Tokoh utamanya tidak pernah berpindah tempat dari awal hingga akhir",
+          "Ceritanya selalu berubah-ubah mengikuti perkembangan teknologi",
+          "Hanya boleh dibaca oleh kalangan raja di dalam istana"
+        ],
+        answer: 0,
+        explanation: "Statis berarti pola cerita, alur, dan perwatakan tokoh dalam hikayat bersifat tetap/baku dari zaman ke zaman."
+      },
+      {
+        id: 32,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Cerpen (Pengertian & Ciri Utama)",
+        prompt: "Berikut ini yang merupakan ciri-ciri utama Cerita Pendek (Cerpen) adalah...",
+        options: [
+          "Menceritakan seluruh perjalanan hidup tokoh dari lahir hingga meninggal dunia",
+          "Fokus pada satu konflik tunggal, alur padat, dan dapat dibaca sekali duduk (kurang dari 10.000 kata)",
+          "Menggunakan bahasa Melayu klasik dan selalu bertema kesaktian raja",
+          "Pengarangnya tidak diketahui dan disebarkan secara lisan"
+        ],
+        answer: 1,
+        explanation: "Cerpen adalah prosa modern yang berfokus pada satu konflik tunggal, alur singkat/padat, habis dibaca sekali duduk, dan realistis."
+      },
+      {
+        id: 33,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Perbandingan Hikayat & Cerpen",
+        prompt: "Perbedaan utama antara hikayat dan cerpen ditinjau dari latar cerita dan realitas peristiwanya adalah...",
+        options: [
+          "Hikayat bersifat realistis di kehidupan sehari-hari, sedangkan cerpen bersifat istanasentris",
+          "Hikayat bersifat istanasentris dan mengandung kemustahilan, sedangkan cerpen mencerminkan kehidupan nyata (realistis)",
+          "Hikayat memiliki konflik tunggal, sedangkan cerpen memiliki alur yang sangat singkat",
+          "Hikayat merupakan karya sastra modern, sedangkan cerpen merupakan sastra Melayu klasik"
+        ],
+        answer: 1,
+        explanation: "Hikayat berlatar istana dan penuh kemustahilan (sastra lama), sedangkan cerpen mengangkat realitas kehidupan sehari-hari (sastra modern)."
+      },
+      {
+        id: 34,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Tema)",
+        prompt: "Ide pokok atau gagasan utama yang mendasari keseluruhan isi cerita dalam hikayat maupun cerpen disebut...",
+        options: [
+          "Alur (plot)",
+          "Tema",
+          "Latar (setting)",
+          "Sudut pandang"
+        ],
+        answer: 1,
+        explanation: "Tema adalah ide dasar atau gagasan utama yang menjiwai keseluruhan cerita."
+      },
+      {
+        id: 35,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Alur/Plot)",
+        prompt: "Rangkaian peristiwa yang dijalin berdasarkan hubungan sebab-akibat sehingga membentuk jalan cerita dari awal hingga akhir disebut...",
+        options: [
+          "Penokohan",
+          "Amanat",
+          "Alur (plot)",
+          "Latar suasana"
+        ],
+        answer: 2,
+        explanation: "Alur (plot) adalah rangkaian peristiwa dalam cerita yang saling terhubung secara kausalitas (sebab-akibat)."
+      },
+      {
+        id: 36,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Tokoh & Penokohan)",
+        prompt: "Perbedaan antara 'tokoh' dan 'penokohan' dalam unsur intrinsik cerita adalah...",
+        options: [
+          "Tokoh adalah pelaku dalam cerita, sedangkan penokohan adalah cara pengarang menggambarkan watak/karakter pelaku tersebut",
+          "Tokoh adalah tempat kejadian cerita, sedangkan penokohan adalah waktu terjadinya peristiwa",
+          "Tokoh adalah pesan moral cerita, sedangkan penokohan adalah sudut pandang pengarang",
+          "Tokoh hanya ada dalam cerpen, sedangkan penokohan hanya ada dalam hikayat"
+        ],
+        answer: 0,
+        explanation: "Tokoh merujuk pada individu/pelaku yang mengalami peristiwa dalam cerita, sedangkan penokohan adalah pemberian watak atau sifat kepada tokoh."
+      },
+      {
+        id: 37,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Latar/Setting)",
+        prompt: "Perhatikan kutipan cerpen berikut:\n'Hujan rintik-rintik membasahi peron stasiun kecil itu saat jarum jam menunjuk pukul sebelas malam. Suasana sepi dan dingin membuat Raka semakin gelisah menunggu kereta terakhir.'\n\nUnsur latar (setting) yang tergambar lengkap dalam kutipan tersebut meliputi...",
+        options: [
+          "Latar tempat, waktu, dan suasana",
+          "Latar sosial, budaya, dan agama",
+          "Latar tema, alur, dan amanat",
+          "Latar sudut pandang dan penokohan"
+        ],
+        answer: 0,
+        explanation: "Tempat: peron stasiun kecil; Waktu: pukul sebelas malam; Suasana: sepi, dingin, dan gelisah."
+      },
+      {
+        id: 38,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Sudut Pandang)",
+        prompt: "Perhatikan kutipan cerpen berikut:\n'Aku melangkah perlahan memasuki ruang kelas yang sudah ramai. Jantungku berdebar kencang ketika melihat guru baru berdiri di depan papan tulis.'\n\nSudut pandang yang digunakan pengarang dalam kutipan tersebut adalah...",
+        options: [
+          "Sudut pandang orang ketiga serbatahu",
+          "Sudut pandang orang pertama pelaku utama",
+          "Sudut pandang orang ketiga pengamat",
+          "Sudut pandang campuran"
+        ],
+        answer: 1,
+        explanation: "Penggunaan kata ganti 'aku' yang terlibat langsung sebagai tokoh utama menandakan sudut pandang orang pertama pelaku utama."
+      },
+      {
+        id: 39,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Unsur Intrinsik (Amanat)",
+        prompt: "Pesan moral atau nilai kebaikan yang ingin disampaikan pengarang kepada pembaca melalui karya sastra cerpen maupun hikayat disebut...",
+        options: [
+          "Tema",
+          "Krisis",
+          "Amanat",
+          "Abstraksi"
+        ],
+        answer: 2,
+        explanation: "Amanat adalah pesan moral atau ajaran kebaikan yang dapat dipetik pembaca dari sebuah cerita."
+      },
+      {
+        id: 40,
+        type: "Pilihan Ganda",
+        topic: "hikayat_cerpen",
+        topicLabel: "3. Persamaan Hikayat & Cerpen",
+        prompt: "Meskipun berasal dari zaman yang berbeda, persamaan mendasar antara hikayat dan cerpen adalah keduanya sama-sama merupakan...",
+        options: [
+          "Teks nonsastra yang disusun berdasarkan hasil observasi ilmiah",
+          "Karya sastra berbentuk prosa naratif fiksi yang dibangun oleh unsur intrinsik",
+          "Teks negosiasi antara dua pihak yang memiliki kepentingan berbeda",
+          "Karya sastra berbentuk puisi lama yang terikat oleh rima dan bait"
+        ],
+        answer: 1,
+        explanation: "Baik hikayat maupun cerpen sama-sama tergolong karya sastra berbentuk prosa naratif fiksi yang memiliki unsur intrinsik (tema, alur, tokoh, latar, sudut pandang, amanat)."
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      currentIndex: 0,
+      answers: {}
+    };
+
+    const el = {
+      hudCorrect: document.getElementById("hudCorrect"),
+      hudWrong: document.getElementById("hudWrong"),
+      hudScore: document.getElementById("hudScore"),
+      progressText: document.getElementById("progressText"),
+      gradeLabel: document.getElementById("gradeLabel"),
+      progressBar: document.getElementById("progressBar"),
+      filterBar: document.getElementById("filterBar"),
+      questionCard: document.getElementById("questionCard"),
+      qNum: document.getElementById("qNum"),
+      qType: document.getElementById("qType"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDesc: document.getElementById("feedbackDesc"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      qGrid: document.getElementById("qGrid"),
+      resetBtn: document.getElementById("resetBtn"),
+      summaryToggleBtn: document.getElementById("summaryToggleBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      sumScore100: document.getElementById("sumScore100"),
+      sumRatio: document.getElementById("sumRatio"),
+      sumPredicate: document.getElementById("sumPredicate"),
+      topicBreakdown: document.getElementById("topicBreakdown")
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function getFilteredQuestions() {
+      if (state.filter === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.filter);
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const answered = correct + wrong;
+      const score100 = Number(((correct / total) * 100).toFixed(1));
+      const pctAnswered = Math.round((answered / total) * 100);
+
+      let predicate = "Perlu Latihan Lanjut";
+      if (answered === 0) predicate = "Belum Dijawab";
+      else if (score100 >= 85) predicate = "Sangat Baik";
+      else if (score100 >= 75) predicate = "Tercapai (KKTP)";
+      else if (score100 >= 60) predicate = "Cukup";
+
+      return { total, correct, wrong, answered, score100, pctAnswered, predicate };
+    }
+
+    function renderFilters() {
+      el.filterBar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.filter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          state.filter = t.id;
+          state.currentIndex = 0;
+          render();
+        });
+        el.filterBar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const globalIndex = QUESTIONS.findIndex((item) => item.id === q.id);
+
+      el.qNum.textContent = `Soal #${globalIndex + 1} (${state.currentIndex + 1}/${list.length})`;
+      el.qType.textContent = q.type;
+      el.qTopic.textContent = q.topicLabel;
+      el.qPrompt.textContent = q.prompt;
+
+      const chosen = state.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      el.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = hasAnswered;
+
+        if (hasAnswered) {
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          render();
+        });
+
+        el.optionsList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosen === q.answer;
+        el.feedbackBox.className = "feedback-box show " + (isRight ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = isRight
+          ? "BENAR — Jawaban kamu tepat!"
+          : `SALAH — Kunci jawaban yang benar adalah ${LETTERS[q.answer]}.`;
+        el.feedbackDesc.textContent = q.explanation;
+      } else {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackTitle.textContent = "";
+        el.feedbackDesc.textContent = "";
+      }
+
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === list.length - 1;
+    }
+
+    function renderGrid() {
+      const list = getFilteredQuestions();
+      el.qGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const globalIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = globalIdx + 1;
+
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.answers[q.id] !== undefined) {
+          dot.classList.add(state.answers[q.id] === q.answer ? "ans-ok" : "ans-err");
+        }
+
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        });
+
+        el.qGrid.appendChild(dot);
+      });
+    }
+
+    function renderHudAndSummary() {
+      const stats = computeStats();
+      el.hudCorrect.textContent = `${stats.correct}/${stats.total}`;
+      el.hudWrong.textContent = `${stats.wrong}`;
+      el.hudScore.textContent = `${stats.score100} / 100`;
+
+      el.progressText.textContent = `Dijawab: ${stats.answered} dari ${stats.total} soal (${stats.pctAnswered}%)`;
+      el.gradeLabel.textContent = `Perbandingan Nilai: ${stats.score100} / 100`;
+      el.progressBar.style.width = `${stats.pctAnswered}%`;
+
+      el.sumScore100.textContent = `${stats.score100} / 100`;
+      el.sumRatio.textContent = `${stats.correct} Benar • ${stats.wrong} Salah`;
+      el.sumPredicate.textContent = stats.predicate;
+
+      el.topicBreakdown.innerHTML = "";
+      TOPICS.filter((t) => t.id !== "all").forEach((t) => {
+        const items = QUESTIONS.filter((q) => q.topic === t.id);
+        const rightCount = items.filter((q) => state.answers[q.id] === q.answer).length;
+        const doneCount = items.filter((q) => state.answers[q.id] !== undefined).length;
+        const topicScore = ((rightCount / items.length) * 100).toFixed(0);
+
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <span class="mono"><strong>${rightCount}/${items.length}</strong> (${doneCount} dijawab • ${topicScore}/100)</span>
+        `;
+        el.topicBreakdown.appendChild(row);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderQuestion();
+      renderGrid();
+      renderHudAndSummary();
+    }
+
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.summaryToggleBtn.addEventListener("click", () => {
+      el.summaryCard.classList.toggle("show");
+      if (el.summaryCard.classList.contains("show")) {
+        el.summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
